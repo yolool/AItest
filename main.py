@@ -32,3 +32,6 @@ def home(request: Request):
 def chat(data: ChatRequest):
     reply = generate_response(data.message)
     return {"response": reply}
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000)    
