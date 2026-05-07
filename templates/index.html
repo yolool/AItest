@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CyberChat AI</title>
+    <link rel="stylesheet" href="E:\testchat\static\style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>🛡️ CyberChat AI</h1>
+
+        <div id="chatbox"></div>
+
+        <input id="input" placeholder="Ask something..." />
+        <button onclick="sendMessage()">Send</button>
+    </div>
+
+<script>
+async function sendMessage() {
+    let input = document.getElementById("input").value;
+
+    document.getElementById("chatbox").innerHTML += 
+        `<div class='user'>You: ${input}</div>`;
+
+    let res = await fetch("http://127.0.0.1:8000/chat", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({message: input})
+    });
+
+    let data = await res.json();
+
+    document.getElementById("chatbox").innerHTML += 
+        `<div class='bot'>Bot: ${data.response}</div>`;
+
+    document.getElementById("input").value = "";
+}
+</script>
+
+</body>
+</html>
